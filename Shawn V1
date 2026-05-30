@@ -1,0 +1,71 @@
+local Rayfield = require(path.to.Rayfield) -- Replace with your Rayfield module
+
+local Window = Rayfield:CreateWindow({
+    Name = "Shawn Gui",
+    LoadingTitle = "SHAWN GUI",
+    LoadingSubtitle = "Game Testing Suite"
+})
+
+local Main = Window:CreateTab("Main")
+local Visuals = Window:CreateTab("Visuals")
+local Teleports = Window:CreateTab("Teleports")
+
+Main:CreateToggle({
+    Name = "Invisibility",
+    CurrentValue = false,
+    Callback = function(Value)
+        print("Invisibility:", Value)
+    end
+})
+
+Main:CreateSlider({
+    Name = "WalkSpeed",
+    Range = {16, 100},
+    Increment = 1,
+    CurrentValue = 16,
+    Callback = function(Value)
+        local Character = game.Players.LocalPlayer.Character
+        if Character then
+            local Humanoid = Character:FindFirstChildOfClass("Humanoid")
+            if Humanoid then
+                Humanoid.WalkSpeed = Value
+            end
+        end
+    end
+})
+
+Main:CreateSlider({
+    Name = "JumpPower",
+    Range = {50, 150},
+    Increment = 1,
+    CurrentValue = 50,
+    Callback = function(Value)
+        local Character = game.Players.LocalPlayer.Character
+        if Character then
+            local Humanoid = Character:FindFirstChildOfClass("Humanoid")
+            if Humanoid then
+                Humanoid.JumpPower = Value
+            end
+        end
+    end
+})
+
+Visuals:CreateSlider({
+    Name = "FOV",
+    Range = {70, 120},
+    Increment = 1,
+    CurrentValue = 70,
+    Callback = function(Value)
+        workspace.CurrentCamera.FieldOfView = Value
+    end
+})
+
+Teleports:CreateButton({
+    Name = "Teleport to Spawn",
+    Callback = function()
+        local Character = game.Players.LocalPlayer.Character
+        if Character and Character:FindFirstChild("HumanoidRootPart") then
+            Character.HumanoidRootPart.CFrame = CFrame.new(0, 10, 0)
+        end
+    end
+})
